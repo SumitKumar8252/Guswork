@@ -119,11 +119,15 @@
       track.style.transform = 'translateX(-' + (currentIndex * getItemWidth()) + 'px)';
     }
 
-    prevBtn.addEventListener('click', function () {
+    prevBtn.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
       goTo(currentIndex - 1, true);
     });
 
-    nextBtn.addEventListener('click', function () {
+    nextBtn.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
       goTo(currentIndex + 1, true);
     });
 
@@ -147,6 +151,7 @@
 
     wrapper.addEventListener('pointerdown', function (event) {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
+      if (event.target.closest('.gallery-nav')) return;
 
       pointerStartX = event.clientX;
       pointerStartY = event.clientY;
@@ -194,13 +199,6 @@
       isDragging = false;
       restorePosition();
     });
-
-    wrapper.addEventListener('click', function (event) {
-      if (Math.abs(dragOffsetX) > 5) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-    }, true);
 
     window.addEventListener('resize', function () {
       clearTimeout(resizeTimer);
